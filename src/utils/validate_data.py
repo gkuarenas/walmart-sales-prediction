@@ -18,7 +18,6 @@ def validate_data(df) -> Tuple[bool, List[str]]:
     batch = batch_definition.get_batch(batch_parameters={'dataframe': df})
 
     # ===== Schema Validation ===== #
-
     suite = gx.ExpectationSuite("walmart-sales")
 
     cols = ["Store", 
@@ -33,6 +32,22 @@ def validate_data(df) -> Tuple[bool, List[str]]:
     for col in cols:
         suite.add_expectation(gx.exceptions.ExpectColumnToExist(columns=col)) # Check if the columns exist in col
 
+    # ===== Expect Column Values DType ===== #
+    dtype_assign = {
+        "Store": "int64",
+        "Date": "string",
+        "Weekly_Sales": "float64",
+        "Holiday_Flag": "int64",
+        "Temperature": "float64",
+        "Fuel_Price": "float64",
+        "CPI": "float64",
+        "Unemployment": "float64"
+    }
+
+    for col, dtype in dtype_assign:
+        suite.add_expectation(gx.exceptions.ExpectColumnValuesToBeOfType(column=col, type=dtype))
+
+    
     # ===== Run Validation Suite ===== #
     results = batch.validate(suite)
     results_dict = results.to_json_dict()
