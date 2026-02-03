@@ -30,12 +30,12 @@ def validate_data(df) -> Tuple[bool, List[str]]:
             "Unemployment"]
 
     for col in cols:
-        suite.add_expectation(gx.exceptions.ExpectColumnToExist(columns=col)) # Check if the columns exist in col
+        suite.add_expectation(gx.expectations.ExpectColumnToExist(column=col)) # Check if the columns exist in col
 
     # ===== Expect Column Values DType ===== #
     dtype_assign = {
         "Store": "int64",
-        "Date": "string",
+        "Date": "object",
         "Weekly_Sales": "float64",
         "Holiday_Flag": "int64",
         "Temperature": "float64",
@@ -44,8 +44,8 @@ def validate_data(df) -> Tuple[bool, List[str]]:
         "Unemployment": "float64"
     }
 
-    for col, dtype in dtype_assign:
-        suite.add_expectation(gx.exceptions.ExpectColumnValuesToBeOfType(column=col, type=dtype))
+    for col, dtype in dtype_assign.items():
+        suite.add_expectation(gx.expectations.ExpectColumnValuesToBeOfType(column=col, type_=dtype))
 
     
     # ===== Run Validation Suite ===== #
